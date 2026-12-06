@@ -108,13 +108,13 @@ Make sure you have installed:
 ### Step 1: Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/ar1fu/halal_smart_contract2.git
 ```
 
 ### Step 2: Navigate to the project directory
 
 ```bash
-cd halal-supply-chain
+cd halal_smart_contract2
 ```
 
 ### Step 3: Install dependencies
