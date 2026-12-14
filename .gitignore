@@ -41,3 +41,16 @@ typechain-types/
 # Sensitive wallet credentials
 *.pem
 *.key
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Local environment files
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Local secrets and deployment files
+*.secret
