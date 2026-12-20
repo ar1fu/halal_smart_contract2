@@ -1,9 +1,6 @@
 
 import { useEffect, useState } from "react";
-import {
-  getDashboardStats,
-  getRecentActivity,
-} from "../utils/contract";
+import { getAdminDashboardData } from "../utils/contract";
 
 function AdminDashboard() {
   const [stats, setStats] = useState({
@@ -21,13 +18,10 @@ function AdminDashboard() {
       setLoading(true);
       setError("");
 
-      const [result, recentActivities] = await Promise.all([
-        getDashboardStats(),
-        getRecentActivity(),
-      ]);
+      const result = await getAdminDashboardData();
 
-      setStats(result);
-      setActivities(recentActivities);
+      setStats(result.stats);
+      setActivities(result.activities);
     } catch (err) {
       console.error("Failed to load admin dashboard:", err);
       setError("Unable to load admin dashboard data.");

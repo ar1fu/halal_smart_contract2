@@ -27,8 +27,9 @@ import {
 } from "./utils/wallet";
 import {
   getParticipantRole,
-  getDashboardStats,
-  getRecentActivity,
+} from "./utils/contract";
+import {
+  getDashboardData,
 } from "./utils/contract";
 
 function getActivityBadgeClass(type: string) {
@@ -59,6 +60,7 @@ function App() {
   const [networkStatus, setNetworkStatus] = useState("");
   const [error, setError] = useState("");
   const [role, setRole] = useState(0);
+  const [walletChecked, setWalletChecked] = useState(false);
   const [activePage, setActivePage] = useState("Dashboard");
 
   const roleNames = [
@@ -125,12 +127,9 @@ function App() {
 
     } catch (err) {
       console.error(err);
-
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Failed to connect wallet."
-      );
+      setError("Unable to synchronise wallet information.");
+    } finally {
+      setWalletChecked(true);
     }
   }
 
@@ -182,13 +181,10 @@ function App() {
       setDashboardLoading(true);
       setDashboardError("");
 
-      const [stats, activities] = await Promise.all([
-        getDashboardStats(),
-        getRecentActivity(),
-      ]);
+      const result = await getDashboardData();
 
-      setDashboardStats(stats);
-      setRecentActivities(activities);
+      setDashboardStats(result.stats);
+      setRecentActivities(result.activities);
 
     } catch (err) {
       console.error("Failed to load dashboard data:", err);
@@ -203,8 +199,10 @@ function App() {
   }, []);
 
   useEffect(() => {
-    loadDashboardStats();
-  }, [loadDashboardStats]);
+    if (walletChecked && role === 0) {
+      loadDashboardStats();
+    }
+  }, [loadDashboardStats, walletChecked, role]);
 
   return (
     <div className="app">

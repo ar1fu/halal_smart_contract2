@@ -1,4 +1,16 @@
 
+import {
+  LayoutDashboard,
+  Users,
+  PackagePlus,
+  PackageSearch,
+  ShieldCheck,
+  ArrowLeftRight,
+  MapPin,
+  ScanSearch,
+  Leaf,
+} from "lucide-react";
+
 type SidebarProps = {
   role: number;
   activePage: string;
@@ -52,19 +64,47 @@ function Sidebar({
 
   const pages = rolePages[role] ?? ["Dashboard"];
 
+  const pageIcons: Record<string, React.ReactNode> = {
+    "Dashboard": <LayoutDashboard size={19} />,
+    "Assign Roles": <Users size={19} />,
+    "Register Batch": <PackagePlus size={19} />,
+    "View Batch": <PackageSearch size={19} />,
+    "Certification": <ShieldCheck size={19} />,
+    "Transfers": <ArrowLeftRight size={19} />,
+    "Tracking": <MapPin size={19} />,
+    "Consumer Verification": <ScanSearch size={19} />,
+  };
+
   return (
     <aside className="sidebar">
-      <h2>HalalTrack</h2>
 
-      <p className="sidebar-subtitle">
-        Supply Chain System
-      </p>
+      <div className="sidebar-brand">
+        <div className="brand-icon">
+          <Leaf size={23} />
+        </div>
 
-      <div className="sidebar-role">
-        {roleNames[role] ?? "Consumer"}
+        <div>
+          <h2>HalalTrack</h2>
+          <p>SUPPLY CHAIN PLATFORM</p>
+        </div>
       </div>
 
-      <nav>
+      <div className="sidebar-profile">
+        <span className="profile-label">
+          CURRENT ROLE
+        </span>
+
+        <div className="sidebar-role">
+          <span className="role-indicator"></span>
+          {roleNames[role] ?? "Consumer"}
+        </div>
+      </div>
+
+      <div className="sidebar-section-label">
+        WORKSPACE
+      </div>
+
+      <nav className="sidebar-nav">
         {pages.map((page) => (
           <button
             key={page}
@@ -73,10 +113,24 @@ function Sidebar({
             }
             onClick={() => onNavigate(page)}
           >
-            {page}
+            <span className="nav-icon">
+              {pageIcons[page]}
+            </span>
+
+            <span>{page}</span>
+
+            {activePage === page && (
+              <span className="nav-active-indicator"></span>
+            )}
           </button>
         ))}
+      </nav>
 
+      <div className="sidebar-section-label verification-label">
+        PUBLIC ACCESS
+      </div>
+
+      <nav className="sidebar-nav">
         <button
           className={
             activePage === "Consumer Verification"
@@ -85,9 +139,23 @@ function Sidebar({
           }
           onClick={() => onNavigate("Consumer Verification")}
         >
-          Consumer Verification
+          <span className="nav-icon">
+            {pageIcons["Consumer Verification"]}
+          </span>
+
+          <span>Consumer Verification</span>
+
+          {activePage === "Consumer Verification" && (
+            <span className="nav-active-indicator"></span>
+          )}
         </button>
       </nav>
+
+      <div className="sidebar-footer">
+        <div className="footer-status-dot"></div>
+        <span>Ethereum Sepolia Network</span>
+      </div>
+
     </aside>
   );
 }

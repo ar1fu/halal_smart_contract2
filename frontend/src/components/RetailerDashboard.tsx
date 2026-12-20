@@ -1,8 +1,7 @@
 
 import { useEffect, useState } from "react";
 import {
-  getRetailerStats,
-  getRetailerRecentActivity,
+  getRetailerDashboardData,
 } from "../utils/contract";
 
 type RetailerDashboardProps = {
@@ -27,13 +26,11 @@ function RetailerDashboard({
         setLoading(true);
         setError("");
 
-        const [result, recentActivities] = await Promise.all([
-          getRetailerStats(walletAddress),
-          getRetailerRecentActivity(walletAddress),
-        ]);
+        const result = await getRetailerDashboardData(walletAddress);
 
-        setStats(result);
-        setActivities(recentActivities);
+        setStats(result.stats);
+        setActivities(result.activities);
+        
       } catch (err) {
         console.error("Failed to load retailer statistics:", err);
         setError("Unable to load retailer statistics.");
